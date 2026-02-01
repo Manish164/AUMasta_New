@@ -1,0 +1,338 @@
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AUMasta Story - Immersive 3D Experience</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@300;400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#003B95",
+                        accent: "#C2A36C",
+                        sage: "#7E8C7A",
+                        "background-light": "#FDFBF7",
+                        "background-dark": "#0A0A0A",
+                    },
+                    fontFamily: {
+                        display: ["'DM Serif Display'", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.5rem',
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2.5rem',
+                        '4xl': '3.5rem',
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-background-light dark:bg-background-dark overflow-x-hidden;
+            }
+            .glass-nav {
+                background: rgba(253, 251, 247, 0.7);
+                backdrop-filter: blur(12px);
+            }
+            .dark .glass-nav {
+                background: rgba(10, 10, 10, 0.7);
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.4);
+                backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            }
+            .dark .glass-card {
+                background: rgba(30, 30, 30, 0.4);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .layered-bg {
+                background: radial-gradient(circle at 0% 0%, #f7f3ed 0%, transparent 50%),
+                            radial-gradient(circle at 100% 100%, #e8ede6 0%, transparent 50%),
+                            #FDFBF7;
+            }
+            .dark .layered-bg {
+                background: radial-gradient(circle at 0% 0%, #1a1a1a 0%, transparent 50%),
+                            radial-gradient(circle at 100% 100%, #0f140f 0%, transparent 50%),
+                            #0A0A0A;
+            }
+            .floating {
+                animation: float 6s ease-in-out infinite;
+            }
+            .floating-delayed {
+                animation: float 8s ease-in-out infinite 1s;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-20px) rotate(2deg); }
+            }
+            .parallax-element {
+                will-change: transform;
+            }
+            .three-d-shadow {
+                filter: drop-shadow(0 35px 35px rgba(0, 0, 0, 0.15));
+            }
+            .curved-divider {
+                position: absolute;
+                bottom: -1px;
+                left: 0;
+                width: 100%;
+                line-height: 0;
+                transform: rotate(180deg);
+            }
+            .curved-divider svg {
+                width: calc(100% + 1.3px);
+                height: 80px;
+                fill: #FDFBF7;
+            }
+            .dark .curved-divider svg {
+                fill: #0A0A0A;
+            }
+        }
+    </style>
+</head>
+<body class="layered-bg text-slate-800 dark:text-slate-200 transition-colors duration-300">
+<nav class="fixed top-0 w-full z-[100] glass-nav border-b border-slate-200/30 dark:border-slate-800/30">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center space-x-12">
+<a class="flex items-center" href="index.html">
+<img alt="AUMasta Logo" class="h-10 object-contain" src="logo.jpeg"/>
+</a>
+<div class="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase">
+<a class="hover:text-sage transition-colors" href="#">Shop All</a>
+<a class="hover:text-sage transition-colors" href="#">Soya Milk</a>
+<a class="hover:text-sage transition-colors" href="#">Fresh Tofu</a>
+<a class="text-sage font-bold" href="#">Our Story</a>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-2.5 hover:bg-white/20 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+<button class="relative p-2.5 hover:bg-white/20 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+<span class="absolute top-1.5 right-1.5 h-4 w-4 bg-sage text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800 mx-3"></div>
+<button class="p-2.5 hover:bg-white/20 rounded-full transition-colors flex items-center justify-center" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-xl dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined text-xl hidden dark:block">light_mode</span>
+</button>
+</div>
+</div>
+</nav>
+<header class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Atmospheric Soya Farm" class="w-full h-full object-cover scale-110 opacity-60 dark:opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw8PVpNN2v_wHEwaWjDqqSDU_Z7ckv0SoVL3U-OqNow0WyDA_LJlEg4RS55MiQ4ywqVzfZvw_GIEY7VpJm3bdQE7FrBemb1og-MhVD1WNOi1jAdu2PmhnuktN5cvjhYboHVX14ekRkOUkr0S3G-nmuDhjl4PIDKylGqBFgKLg7dBUIy5qwvGhhA1KeGUf33yxnIdSQMfyDr8I3txj54Jq0WFxiIWI8rDDlOjQQ2x3y85ivp2DbyRVQ80MyqgZvZo_G9cAcoLwOe04"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background-light/50 to-background-light dark:via-background-dark/50 dark:to-background-dark"></div>
+</div>
+<div class="relative z-10 text-center px-6">
+<h1 class="font-display text-8xl md:text-[10rem] text-slate-900 dark:text-white mb-6 leading-none tracking-tight">
+<span class="inline-block hover:scale-105 transition-transform duration-700">Our</span>
+<span class="inline-block hover:scale-105 transition-transform duration-700 delay-100">Story</span>
+</h1>
+<p class="text-xl md:text-2xl font-light text-sage uppercase tracking-[0.5em] opacity-80">Rooted in Tradition, Driven by Plants.</p>
+</div>
+<div class="absolute top-1/4 -right-20 w-96 h-96 floating-delayed opacity-40 blur-3xl bg-sage/20 rounded-full"></div>
+<div class="absolute bottom-1/4 -left-20 w-80 h-80 floating opacity-40 blur-3xl bg-accent/10 rounded-full"></div>
+<div class="curved-divider">
+<svg data-name="Layer 1" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+</svg>
+</div>
+</header>
+<main class="relative z-10">
+<section class="max-w-7xl mx-auto px-6 py-32 relative">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-6 relative z-10 order-2 md:order-1">
+<div class="glass-card p-10 md:p-16 rounded-4xl -mr-20 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:rotate-12 transition-transform duration-700">
+<span class="material-symbols-outlined text-8xl">history_edu</span>
+</div>
+<span class="text-sage font-bold tracking-[0.3em] uppercase text-xs mb-6 block">1984 — The Heritage</span>
+<h2 class="font-display text-6xl text-slate-900 dark:text-white mb-8">The Beginning</h2>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+                        AUMasta was born from a simple kitchen in a small village, where the rhythmic sound of stone-pressing soybeans was the soundtrack of our mornings. Our founder sought to preserve the purity of traditional methods while embracing modern sustainability.
+                    </p>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed italic border-l-2 border-sage pl-6">
+                        "What started as a labor of love has blossomed into a global mission to redefine plant-based nutrition."
+                    </p>
+</div>
+</div>
+<div class="md:col-span-6 order-1 md:order-2 relative">
+<div class="relative w-full aspect-square floating">
+<img alt="3D Tofu Render" class="absolute inset-0 w-full h-full object-contain three-d-shadow z-20 transition-transform hover:scale-105 duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4LnmkXC78-g1oMttu6SJkQCWJAx7M276upjEXR3vpJ9l_-Mzn2vbBn6k47GsvKmt3pmpojjztpBdtLu_-FnDbhUSVSQp5G3MYP8zJt2XIfTDOFh8QBJTkVaE2-vkOabgjvdYeUU_R2NSW6cYeJV1BJ_zv5Yjxj7qFXQ-Ca6nGxcRW6KCasJP7pS9TMSTxOQoKKPyQGX6y_lOuPf6GWzAZhEFnEOBVGvC30etOnmFbUKJulTzyQljDulAXBh4_5YDrJlPbzZ-ByAI"/>
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-sage/5 rounded-full blur-2xl"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border border-sage/10 rounded-full animate-spin-slow"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-48 overflow-hidden">
+<div class="absolute inset-0 bg-sage/5 -skew-y-3 origin-right"></div>
+<div class="max-w-7xl mx-auto px-6 relative">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-20 items-center">
+<div class="md:col-span-6 relative">
+<div class="relative w-full aspect-square floating-delayed">
+<div class="absolute -inset-10 bg-gradient-to-tr from-accent/10 to-transparent rounded-full blur-3xl"></div>
+<img alt="3D Milk Splash" class="absolute inset-0 w-full h-full object-contain three-d-shadow z-20 scale-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT6oi-_o_yngwXn0j1ZK84JS7SXeqMM50igG_UNZMCbMCxgUoG--OcDbY6i2ucZlk23tX_drIeDVdYEtL3nvCm_gG9UAwuz4gFV0qlNmCjvZML1rjooZsF5oYlBuVR3nxS_At0lfo76ptz7F5W5DciuI_rJxRaZ8MypINjmXIyoJOJun5IJ9yzbG4Hpd4MLJQFIMnv488zbt7KHCnpQUPgnxTfn_LFJBuVd9GxUUDr8bnghcjE6PRpvY2GOaW15IeoQ145HpqskcA"/>
+<div class="absolute bottom-0 right-0 glass-card p-6 rounded-3xl z-30 shadow-2xl translate-x-10 translate-y-10">
+<span class="material-symbols-outlined text-4xl text-sage">water_drop</span>
+<p class="text-xs font-bold uppercase tracking-widest mt-2">Pure Mineral Sourcing</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-6">
+<div class="glass-card p-10 md:p-16 rounded-4xl -ml-20 relative z-10">
+<span class="text-sage font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Our North Star</span>
+<h2 class="font-display text-6xl text-slate-900 dark:text-white mb-8">Our Mission</h2>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-10">
+                            We believe food is the most powerful bridge between human health and planetary well-being. Our mission is to provide artisanal-quality nutrition that honors the Earth.
+                        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="flex items-start space-x-4 group">
+<div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 shadow-lg flex items-center justify-center text-sage group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<div>
+<p class="font-bold text-sm uppercase tracking-wider mb-1">Non-GMO</p>
+<p class="text-xs text-slate-500">100% Organic Soybeans</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 group">
+<div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 shadow-lg flex items-center justify-center text-sage group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<div>
+<p class="font-bold text-sm uppercase tracking-wider mb-1">Community</p>
+<p class="text-xs text-slate-500">Regenerative Farming</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-6 py-48 relative overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-6 relative z-10">
+<div class="glass-card p-10 md:p-16 rounded-4xl relative">
+<div class="absolute -top-12 -left-12 w-32 h-32 bg-accent/10 rounded-full blur-2xl"></div>
+<span class="text-sage font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Looking Ahead</span>
+<h2 class="font-display text-6xl text-slate-900 dark:text-white mb-8">Sustainable Future</h2>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-10">
+                        Sustainability isn't a goal; it's our foundational requirement. We are constantly innovating our production chains to reach our goal of zero-waste operations by 2030.
+                    </p>
+<button class="px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-bold uppercase tracking-widest text-xs hover:scale-105 transition-all shadow-xl flex items-center group">
+                        View Sustainability Report
+<span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</div>
+<div class="md:col-span-6 relative flex justify-center">
+<div class="relative w-full max-w-md aspect-square">
+<div class="absolute inset-0 rounded-full border border-dashed border-sage/20 animate-spin-slow"></div>
+<div class="absolute inset-4 rounded-full border border-dashed border-accent/20 animate-spin-reverse-slow"></div>
+<div class="relative z-20 floating">
+<img alt="3D Earth Botanical" class="w-full h-full object-contain three-d-shadow rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7Jbw97DoKnNeMgrgB9FLAbdLJ59QL4iDlaZJaXRmyvexd3FlmSwo3HYvw1FXvYfS_2ft4ijoA9sYQme9UMu3Sh76qNgjimEPk3U0b42iz_Mm0jIjxLQKocyOT-YjwxC376OzF-27KVWSk8UCXrGCMHg6M5jZPFdi2RtwLjLxbCp1oc0gTiaJHua9QiEB_P3TF_PidI6WCeHIqhONCvJevEsytW2ycW6_jFwbgnSwXJuyyLcCt9_v0mCsy5zNnc6qW8NZRpW5Pces"/>
+<div class="absolute -bottom-6 -right-6 glass-card px-6 py-4 rounded-2xl flex items-center space-x-3 shadow-2xl">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest">Live Monitoring Active</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="relative bg-white dark:bg-slate-900/50 pt-40 pb-12 border-t border-slate-200/30 dark:border-slate-800/30">
+<div class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180 -mt-[1px]">
+<svg class="relative block w-full h-20 fill-background-light dark:fill-background-dark" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113,2.08,1200,0Z"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+<div class="col-span-1 md:col-span-1">
+<img alt="AUMasta Logo" class="h-12 mb-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZSXRekHTpdSz8dumQjljRVZHJWZnzgUN9ZVnvM6MzQGegZ2mWnUA85z-7OtGJvbaxNjdnewOBqGFm9BBYtCB9C0oCbou_oTosDpEHeggK6Hq_P5WGHyB7c5dcxxAHD5-DQgUXgV1VgauvkRoVW48BxRkUa_kP1QygMa06bgZm6FoP5JC8cE0lBMQMLCWQ399iaqOoxhMY_3yJtkupC6wCHaNcd0H2cY1xma2qXlGFWP06YhZmy__7ThlI2F89ODQidZw6kSBG4PQ"/>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-8">
+                        Redefining plant-based nutrition with 3D-inspired artisanal care and a global vision for a sustainable future.
+                    </p>
+<div class="flex space-x-4">
+<a class="h-10 w-10 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-sage hover:text-white hover:-translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+<a class="h-10 w-10 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-sage hover:text-white hover:-translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">camera</span>
+</a>
+<a class="h-10 w-10 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-sage hover:text-white hover:-translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">mail</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-slate-900 dark:text-white mb-8 uppercase tracking-widest text-xs">Shop</h5>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-sage transition-colors" href="#">Best Sellers</a></li>
+<li><a class="hover:text-sage transition-colors" href="#">Fresh Blocks</a></li>
+<li><a class="hover:text-sage transition-colors" href="#">Silk Milks</a></li>
+<li><a class="hover:text-sage transition-colors" href="#">Subscriptions</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-slate-900 dark:text-white mb-8 uppercase tracking-widest text-xs">About</h5>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-sage transition-colors" href="#">The Process</a></li>
+<li><a class="hover:text-sage transition-colors" href="#">Farmers</a></li>
+<li><a class="hover:text-sage transition-colors" href="#">Transparency</a></li>
+<li><a class="hover:text-sage transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-slate-900 dark:text-white mb-8 uppercase tracking-widest text-xs">Newsletter</h5>
+<form class="flex group bg-slate-50 dark:bg-slate-800 p-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+<input class="w-full bg-transparent border-none px-4 py-2 text-sm focus:ring-0" placeholder="Email address" type="email"/>
+<button class="bg-sage text-white p-2 rounded-full hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</form>
+<p class="text-[10px] text-slate-400 mt-4 uppercase tracking-widest">Join 50,000+ healthy explorers</p>
+</div>
+</div>
+<div class="pt-10 border-t border-slate-200/30 dark:border-slate-800/30 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-widest uppercase text-slate-400 font-medium">
+<p>© 2024 AUMasta Global. Artistically Pressed.</p>
+<div class="flex space-x-8 mt-6 md:mt-0">
+<a class="hover:text-sage transition-colors" href="#">Privacy</a>
+<a class="hover:text-sage transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div>
+</footer>
+<style type="text/tailwindcss">
+    @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse-slow {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+    }
+    .animate-spin-slow {
+        animation: spin-slow 20s linear infinite;
+    }
+    .animate-spin-reverse-slow {
+        animation: spin-reverse-slow 25s linear infinite;
+    }
+</style>
+
+</body></html>
